@@ -1,0 +1,214 @@
+<title>Minirack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Layout: workshop drawing sheet. 3D viewport left, parts schedule right; stacks on phones. */
+:root {
+  --bg: #eef0ec;          /* drafting paper, faint green-grey */
+  --panel: #f8f9f6;
+  --ink: #1d231f;
+  --muted: #5d6860;
+  --line: #c9cfc7;
+  --accent: #c2581b;      /* laser-burn orange */
+  --warn: #a4262c;
+  --viewport: #dfe3dc;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #161a17; --panel: #1e2320; --ink: #e5e9e3; --muted: #97a299; --line: #343c36;
+  --accent: #e8813f; --viewport: #222824; --warn: #ff8a80; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #161a17; --panel: #1e2320; --ink: #e5e9e3; --muted: #97a299; --line: #343c36;
+  --accent: #e8813f; --viewport: #222824; --warn: #ff8a80; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px; box-sizing: border-box; display: flex; flex-direction: column; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; margin-bottom: 12px; }
+h1 { font-family: var(--f-display); font-weight: 700; font-size: 34px; letter-spacing: .02em; margin: 0; text-transform: uppercase; }
+h1 span { color: var(--accent); }
+.dims { display: flex; flex-wrap: wrap; gap: 4px 18px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.dims b { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; flex: 1; min-height: 460px; }
+#view { position: relative; background: var(--viewport); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; min-height: 380px; }
+#view canvas { display: block; width: 100%; height: 100%; }
+.viewbtns { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; }
+button { font: 500 12px var(--f-mono); background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 3px; padding: 5px 9px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hint { position: absolute; right: 10px; bottom: 8px; font: 11px var(--f-mono); color: var(--muted); }
+aside { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 14px; overflow: auto; min-width: 0; }
+aside h2 { font-family: var(--f-display); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; font-size: 15px; margin: 0 0 8px; color: var(--muted); }
+.units { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 6px; }
+.units button { padding: 6px 0; font-variant-numeric: tabular-nums; }
+.units button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.unitnote { font: 11px var(--f-mono); color: var(--muted); margin: 0 0 16px; min-height: 1.4em; }
+.unitnote.over, .dims .over b { color: var(--warn); }
+.explode { display: grid; gap: 6px; margin-bottom: 16px; }
+.explode input { width: 100%; accent-color: var(--accent); }
+.parts { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.parts label { display: grid; grid-template-columns: 16px 12px 1fr auto; align-items: center; gap: 8px; padding: 4px 2px; cursor: pointer; }
+.sw { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--line); }
+.src { font: 11px var(--f-mono); color: var(--muted); }
+.parts input { accent-color: var(--accent); margin: 0; }
+.legend { margin-top: 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+@media (max-width: 760px) { body { height: auto; } main { grid-template-columns: 1fr; } #view { height: 62vh; } }
+</style>
+
+<header>
+  <h1>Minirack <span id="units"></span></h1>
+  <div class="dims" id="dims"></div>
+</header>
+<main>
+  <div id="view">
+    <div class="viewbtns">
+      <button id="v-iso" type="button">Iso</button>
+      <button id="v-front" type="button">Front</button>
+      <button id="v-side" type="button">Side</button>
+      <button id="v-rear" type="button">Rear</button>
+      <button id="v-top" type="button">Top</button>
+    </div>
+    <div class="hint">drag to orbit · scroll to zoom · right-drag to pan</div>
+  </div>
+  <aside>
+    <h2>Rack height</h2>
+    <div class="units" id="unitbtns" role="group" aria-label="Rack height in units"></div>
+    <p class="unitnote" id="unitnote"></p>
+    <h2>Exploded view</h2>
+    <div class="explode"><input id="explode" type="range" min="0" max="1" step="0.01" value="0" aria-label="Explode parts"></div>
+    <h2>Parts</h2>
+    <ul class="parts" id="parts"></ul>
+    <p class="legend">Laser = plywood (6 mm case, 4 mm flat 1U panels), Print = PLA/PETG, Buy = rails. The shelf and 1U panels are example fit-outs; their rack unit is shown in brackets.</p>
+  </aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const DATA = /*__DATA__*/null;
+const view = document.getElementById('view');
+if (!DATA) {
+  view.innerHTML = '<p style="padding:24px;line-height:1.6;color:var(--ink)">This is the viewer <b>template</b>: it contains no 3D model yet.<br>' +
+    'Open <code>assembly/viewer.html</code> instead, which <code>generator/minirack.py</code> writes with the model embedded.</p>';
+  throw new Error('viewer_template.html has no embedded model; open assembly/viewer.html');
+}
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); renderer.setClearColor(0x000000, 0); }
+catch (e) {
+  view.innerHTML = '<p style="padding:24px;color:var(--muted)">This browser could not start WebGL, so the 3D model cannot be shown here. Open the STL files in the assembly folder with any slicer or CAD viewer instead.</p>';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+view.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, 1, 10, 10000);
+camera.up.set(0, 0, 1);
+const controls = new THREE.OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f86, 0.75));
+const sun = new THREE.DirectionalLight(0xffffff, 0.6); sun.position.set(-400, -700, 900); scene.add(sun);
+const fill = new THREE.DirectionalLight(0xffffff, 0.25); fill.position.set(600, 500, 300); scene.add(fill);
+
+// ---- geometry pool: uint16-quantised vertices, decoded once and shared between heights
+function b64ToBuf(b64) { const s = atob(b64); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+const geoCache = {};
+function geometry(id) {
+  if (geoCache[id]) return geoCache[id];
+  const r = DATA.geos[id];
+  const q = new Uint16Array(b64ToBuf(r.v));
+  const pos = new Float32Array(r.n * 3);
+  for (let i = 0; i < r.n; i++) for (let k = 0; k < 3; k++) pos[i * 3 + k] = q[i * 3 + k] * r.s[k];
+  const idx = r.w === 2 ? new Uint16Array(b64ToBuf(r.i)) : new Uint32Array(b64ToBuf(r.i));
+  let g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.setIndex(new THREE.BufferAttribute(idx, 1));
+  g = g.toNonIndexed();            // flat shading: no smoothing across sharp edges
+  g.computeVertexNormals();
+  const edges = new THREE.EdgesGeometry(g, 30);
+  return (geoCache[id] = { g, edges });
+}
+const materials = {};
+function material(p) {
+  const k = p.color + (p.metal ? 'm' : '');
+  return materials[k] || (materials[k] = new THREE.MeshStandardMaterial({ color: p.color, roughness: p.metal ? 0.45 : 0.8, metalness: p.metal ? 0.5 : 0.0, side: THREE.DoubleSide }));
+}
+const edgeMat = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.25 });
+
+// ---- state
+const hidden = new Set();          // part keys the viewer switched off; kept across heights
+let meshes = [], size = null, R = 1150;
+const list = document.getElementById('parts');
+const ex = document.getElementById('explode');
+const dims = document.getElementById('dims');
+const note = document.getElementById('unitnote');
+const unitbtns = document.getElementById('unitbtns');
+
+function applyExplode() { const f = +ex.value; meshes.forEach(m => { const d = m.userData.dir; m.position.set(m.userData.off[0] + d[0] * f, m.userData.off[1] + d[1] * f, m.userData.off[2] + d[2] * f); }); }
+ex.addEventListener('input', applyExplode);
+
+function showSize(u, keepCamera) {
+  const S = DATA.sizes[String(u)];
+  if (!S) return;
+  const oldC = size ? size.center : null;
+  size = S;
+  meshes.forEach(m => scene.remove(m));
+  meshes = [];
+  list.innerHTML = '';
+  S.parts.forEach((p, i) => {
+    const G = geometry(p.g);
+    const mesh = new THREE.Mesh(G.g, material(p));
+    mesh.add(new THREE.LineSegments(G.edges, edgeMat));
+    mesh.userData = { dir: p.explode, off: p.o, key: p.key };
+    mesh.visible = !hidden.has(p.key);
+    scene.add(mesh); meshes.push(mesh);
+    const li = document.createElement('li');
+    li.innerHTML = `<label><input type="checkbox" id="part-${p.key}"${mesh.visible ? ' checked' : ''}><span class="sw" style="background:${p.color}"></span><span>${p.name}</span><span class="src">${p.src}</span></label>`;
+    li.querySelector('input').addEventListener('change', e => { mesh.visible = e.target.checked; if (e.target.checked) hidden.delete(p.key); else hidden.add(p.key); });
+    list.appendChild(li);
+  });
+  applyExplode();
+  // header
+  document.getElementById('units').textContent = S.units + 'U';
+  document.title = 'Minirack ' + S.units + 'U';
+  dims.innerHTML = '';
+  S.dims.forEach(([k, v]) => { const s = document.createElement('span'); s.innerHTML = k + ' <b>' + v + '</b>'; if (k === 'H' && S.over) s.className = 'over'; dims.appendChild(s); });
+  note.textContent = S.over ? `Taller than your ${DATA.max_height} mm limit` : `Fits your ${DATA.max_height} mm height limit`;
+  note.className = 'unitnote' + (S.over ? ' over' : '');
+  unitbtns.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.u === S.units)));
+  // camera: keep the viewing direction, re-centre and re-scale for the new height
+  R = Math.max(1150, 3.7 * 2 * S.center[2]);
+  const C = S.center;
+  if (keepCamera && oldC) {
+    const dir = camera.position.clone().sub(controls.target).normalize().multiplyScalar(R);
+    controls.target.set(C[0], C[1], C[2]);
+    camera.position.set(C[0] + dir.x, C[1] + dir.y, C[2] + dir.z);
+    controls.update();
+  } else setView('iso');
+  try { history.replaceState(null, '', '#u' + S.units); } catch (e) {}
+}
+
+Object.keys(DATA.sizes).map(Number).sort((a, b) => a - b).forEach(u => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = u; b.dataset.u = u; b.id = 'u-' + u;
+  b.setAttribute('aria-label', u + ' rack units');
+  b.addEventListener('click', () => showSize(u, true));
+  unitbtns.appendChild(b);
+});
+
+const VIEWS = { iso: [-0.75, -1, 0.65], front: [0, -1, 0.02], side: [-1, 0, 0.02], rear: [0.35, 1, 0.3], top: [0.0001, -0.0001, 1] };
+function setView(k) { const C = size.center; const v = new THREE.Vector3(...VIEWS[k]).normalize().multiplyScalar(R); camera.position.set(C[0] + v.x, C[1] + v.y, C[2] + v.z); controls.target.set(C[0], C[1], C[2]); controls.update(); }
+Object.keys(VIEWS).forEach(k => document.getElementById('v-' + k).addEventListener('click', () => setView(k)));
+
+const fromHash = parseInt((location.hash.match(/^#u(\d+)$/) || [])[1], 10);
+showSize(DATA.sizes[String(fromHash)] ? fromHash : DATA.default, false);
+window.addEventListener('hashchange', () => { const m = location.hash.match(/^#u(\d+)$/); if (m && size && +m[1] !== size.units) showSize(+m[1], true); });
+
+function resize() { const w = view.clientWidth, h = view.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(view); resize();
+(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
+</script>
