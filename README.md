@@ -113,7 +113,8 @@ The 3D model shows a flat solid blank in U6 and a flat vented one in U7.
 | Qty | File | Material | Notes |
 |---|---|---|---|
 | 4 | `foot.stl` | PETG | 3 walls, 40 % infill; the nut trap faces the bed |
-| 4 (6 from 10U) | `rear_panel_clip.stl` | PETG or PLA | 4 walls, 40 % infill |
+| 2 (3 from 10U) | `rear_panel_clip.stl` | PETG or PLA | 4 walls, 40 % infill |
+| 2 (3 from 10U) | `rear_panel_clip_mirrored.stl` | PETG or PLA | the mirror image; the clip isn't symmetric, see §6 step 2 |
 | 2+ | `rear_support_bracket.stl` | **PETG** | prints lying on its back; 4 walls, 50 % infill; one pair per supported device |
 | as needed | `blank_panel_1u.stl`, `vent_panel_1u.stl` | PLA/PETG | face down on the bed |
 | as needed | `shelf_1u.stl` | **PETG** | floor on the bed, no supports; 3 walls, 25 % gyroid |
@@ -161,7 +162,16 @@ The two side panels are mirror images. Each SVG is drawn as seen **from the outs
 ## 6. Assembly
 
 1. **Bolt the rails to the side panels.** The flange has a 6.3 × 9.5 mm slot every half U. The bolts use the slots at mid-U (level with the middle square hole) of U1, U3, U6 and U8 on an 8U rack (see *Rail bolts* in `dimensions.md` for other heights). The slots on the U boundaries stay empty. Put the flange against the inner face of the side panel with the square-hole face pointing towards the centre and set back 8 mm from the front edge. The flange must **not** sit between the rail face and the side panel. Use M4 × 16 with a washer outside and a nyloc nut with washer on the flange.
-2. **Clips.** Push M3 nuts into both pockets of each clip. Bolt one clip to the top and one to the bottom clip hole near the rear of each side panel (M3 × 16 from the outside). The face with the deep nut pocket faces the front and the other pocket faces into the rack. The top clips go in upside down, so their rear-panel hole is the one nearer the middle.
+2. **Clips.** Push M3 nuts into both pockets of each clip. Bolt one clip to the top and one to the bottom clip hole near the rear of each side panel (M3 × 16 from the outside). On every clip, the face with the deep nut pocket faces the front and the other pocket faces into the rack. The top clips go in upside down, so their rear-panel hole is the one nearer the middle.
+
+   The clip isn't symmetric, so it comes in two mirror-image versions:
+
+   | Position | File |
+   |---|---|
+   | bottom left, top right (and middle left from 10U) | `rear_panel_clip.stl` |
+   | bottom right, top left (and middle right from 10U) | `rear_panel_clip_mirrored.stl` |
+
+   If you only have the normal version, it still works in the mirrored positions: turn it so the deep nut pocket faces the rear panel, and tape the nut in until the panel is on.
 3. **Box.** Drop M3 nuts into the T-slots of the side panels (masking tape holds them). Stand both side panels in the bottom panel's mortises, fit the top panel, and fit the 16 M3 × 16 bolts from above and below. Tighten them in a cross pattern on a flat surface, and check that the diagonals match.
 4. **Feet.** Push an M3 nut into each foot, then bolt the foot to the bottom panel from the inside with M3 × 12. The wide face goes down. Add pads if you like.
 5. **Rear panel.** Screw it to the four clips with M3 × 16 and washers. Route every cable that leaves the back through the bottom notch.

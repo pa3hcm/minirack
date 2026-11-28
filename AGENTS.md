@@ -86,6 +86,7 @@ Height budget: `rail_len + height_clear + 2·thickness + foot_h ≤ max_height`.
   - The cable notch is 150 × 55 mm with rounded corners where it meets the bottom edge.
   - The top opening is a closed grip hole (110 × 26 mm) for lifting the panel, not a cable hole. Don't add closed cable holes.
   - The panel is held by printed clips (`Cfg.clips`): bottom (upright) + top (flipped), plus a middle pair from 10U. It has no tabs into other panels.
+  - The clip is **chiral**: its deep rear-nut pocket opens on the front face only. Both versions are exported, `rear_panel_clip.stl` and `rear_panel_clip_mirrored.stl`, `len(Cfg.clips)` of each. Normal goes bottom-left, top-right and middle-left; mirrored goes bottom-right, top-left and middle-right. The 3D model places them the same way (`assemble()`). Any new asymmetric printed part that is used on both sides needs a mirrored export too.
   - Rear vent rows (58 mm slots) fill the band between the notch + 10 mm and the grip − 10 mm. Their number is computed; one shorter row is used if the band is under 58 mm.
 - **Side panels:** a carry-handle slot (100 × 26 mm, rounded) near the top, the rail-bolt holes, the rear-support grid and 2 M3 holes for the rear-panel clips.
 - **Top and bottom panels:** honeycomb vents of 10 mm hexes. The bottom panel also has 4 M3 holes for the feet.
@@ -202,7 +203,7 @@ The 6 mm plywood also measures 6.0 mm (`thickness`). The 4 mm panel ply (`panel_
 
 **Printed parts** (all supportless, already in print orientation):
 - foot, 7 mm, with an M3 nut trap
-- rear-panel clip, with two nut pockets
+- rear-panel clip, with two nut pockets, in a normal and a mirrored version (half of each)
 - rear support bracket: L-shape, 30 mm reach, 3 mm ledge whose top lines up with the U boundary, M4 nut traps
 - 1U blank panel and 1U vented panel: 3 mm face with stiffening ribs
 - 1U cantilever shelf: 214 mm wide, 200 mm deep, side walls, slotted floor; fits between the rails

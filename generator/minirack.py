@@ -760,7 +760,12 @@ def build(c: Cfg, root):
     # ---- printed parts ----
     printed = {
         "foot": (part_foot(c), 4),
-        "rear_panel_clip": (part_clip(c), 2 * len(c.clips)),
+        # The clip is chiral (the deep rear-nut pocket opens on the front face only).
+        # Per clip position: the left one is as modelled or upside down (= mirrored),
+        # the right one is mirrored or upside down + mirrored (= as modelled). So every
+        # position needs exactly one normal and one mirrored clip.
+        "rear_panel_clip": (part_clip(c), len(c.clips)),
+        "rear_panel_clip_mirrored": (part_clip(c).mirror((1, 0, 0)), len(c.clips)),
         "rear_support_bracket": (part_bracket_print(c), 2),
         "blank_panel_1u": (part_blank(c, vent=False), 1),
         "vent_panel_1u": (part_blank(c, vent=True), 1),
