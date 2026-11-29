@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Ernest Neijenhuis
+# SPDX-License-Identifier: CC-BY-NC-4.0
 """Tiny software renderer: orthographic z-buffer render of STLs to PNG."""
 import struct, sys, zlib, math, os
 import numpy as np

@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Ernest Neijenhuis
+# SPDX-License-Identifier: CC-BY-NC-4.0
 """
 minirack - parametric 10" 8U homelab rack (laser-cut plywood + 3D-printed parts)
 

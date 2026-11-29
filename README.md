@@ -4,6 +4,8 @@ The case is laser-cut from 6 mm plywood and the small parts are 3D-printed in PL
 
 The default build is **8U**, and the numbers below are for that. The generator can also make the same rack in **4, 6, 8, 10 or 12U** (even heights only); see §7.
 
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
+
 ![Assembled rack](docs/img/render_iso.png)
 
 | | |
@@ -55,6 +57,7 @@ If anything is different, regenerate (see §7). The rail-to-flange distance matt
 minirack/
 ├── README.md                    this file
 ├── AGENTS.md                    design rules for anyone (or any AI agent) changing the design
+├── LICENSE                      CC BY-NC 4.0 (see §9)
 ├── laser/                       cut files (SVG + DXF, mm, kerf already compensated)
 │   ├── sheet_6mm_1..3.*         600×400 sheets of 6 mm ply, nested automatically
 │   │                            (8U: sides | rear + top | bottom; dimensions.md lists them)
@@ -231,3 +234,21 @@ To just *look* at other heights you don't need to run anything. `assembly/viewer
 - **Bolted, not glued.** The rack can be taken apart flat, and you can recut and swap any single panel.
 - **Rails recessed 8 mm** so equipment front panels and ears sit inside the cabinet outline.
 - **No rear rails, as you asked.** The rear support grid plus printed brackets give back-end support where it's needed, without a fixed rail pattern.
+
+## 9. License
+
+Copyright © 2026 Ernest Neijenhuis.
+
+This project is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). The full legal text is in [LICENSE](LICENSE). The license covers everything in this repository: the design, the generator code, the cut and print files, the 3D models, the renders and the documentation.
+
+In short, you may:
+- **share** it: copy and redistribute it in any medium or format;
+- **adapt** it: remix, change and build on it, for example build your own rack or change the generator.
+
+As long as you:
+- **give credit:** name the author, link to this repository and the license, and say if you made changes;
+- **don't use it commercially:** no selling the design, the files, kits or finished racks, and no use that is mainly aimed at commercial advantage.
+
+This summary is not a substitute for the [license itself](LICENSE). If you want to use the design commercially, open an issue to ask.
+
+The 3D viewer loads [three.js](https://threejs.org/) from a CDN at runtime; three.js is MIT-licensed and is not part of this repository. The generator's Python dependencies (`manifold3d`, `numpy`, `ezdxf`) are installed separately and keep their own licenses.

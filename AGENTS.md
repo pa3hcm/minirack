@@ -26,6 +26,7 @@ cd generator && python3 -m venv .venv && .venv/bin/pip install -r requirements.t
 4. **Every dimension that is a builder's measurement or preference goes in `DEFAULTS`** with a matching CLI flag. Derived values are computed in `Cfg`, never hard-coded twice.
 5. **Keep README.md and this file in sync** when a design decision changes. Record every new decision here, with its reason when it isn't obvious.
 6. Don't add dependencies beyond `manifold3d`, `numpy` and `ezdxf` (plus the standard library). The viewer may only load three.js r128 from cdnjs and OrbitControls 0.128.0 from jsDelivr.
+7. **License:** the whole repository is CC BY-NC 4.0 (owner's decision). `LICENSE` holds the unmodified official legal code, so GitHub detects it; don't edit it, and put the copyright line in README §9 instead. Hand-written source files start with `SPDX-FileCopyrightText` and `SPDX-License-Identifier: CC-BY-NC-4.0` comments. Don't copy third-party files into the repository unless their license allows it under these terms, and name them in README §9.
 
 ## 2. Hard constraints (never violate)
 
@@ -218,4 +219,4 @@ The 6 mm plywood also measures 6.0 mm (`thickness`). The 4 mm panel ply (`panel_
 - a transparent WebGL background and a fallback message when WebGL is missing
 - opened directly without model data, the template says to open `assembly/viewer.html` instead
 
-**README.md must contain:** an overview table, the measure-before-you-cut checklist, the design explanation, the file tree, the bill of materials (plywood, hardware with exact bolt lengths, printed parts with material and settings), the indicative cost, the laser procedure, the step-by-step assembly guide (including removing the rear panel over connected cables), how to regenerate, and the design decisions.
+**README.md must contain:** an overview table, the measure-before-you-cut checklist, the design explanation, the file tree, the bill of materials (plywood, hardware with exact bolt lengths, printed parts with material and settings), the indicative cost, the laser procedure, the step-by-step assembly guide (including removing the rear panel over connected cables), how to regenerate, the design decisions, and the license (§9).
