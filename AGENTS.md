@@ -26,7 +26,7 @@ cd generator && python3 -m venv .venv && .venv/bin/pip install -r requirements.t
 4. **Every dimension that is a builder's measurement or preference goes in `DEFAULTS`** with a matching CLI flag. Derived values are computed in `Cfg`, never hard-coded twice.
 5. **Keep README.md and this file in sync** when a design decision changes. Record every new decision here, with its reason when it isn't obvious.
 6. Don't add dependencies beyond `manifold3d`, `numpy` and `ezdxf` (plus the standard library). The viewer may only load three.js r128 from cdnjs and OrbitControls 0.128.0 from jsDelivr.
-7. **License:** the whole repository is CC BY-NC 4.0 (owner's decision). `LICENSE` holds the unmodified official legal code, so GitHub detects it; don't edit it, and put the copyright line in README §9 instead. Hand-written source files start with `SPDX-FileCopyrightText` and `SPDX-License-Identifier: CC-BY-NC-4.0` comments. Don't copy third-party files into the repository unless their license allows it under these terms, and name them in README §9.
+7. **License:** the whole repository is CC BY-NC 4.0 (owner's decision). `LICENSE` holds the official legal code exactly as Creative Commons publishes it; don't edit it, and put the copyright line in README §9 instead. GitHub shows this license as "Other" because it doesn't auto-detect CC BY-NC; that is expected, so don't try to fix it by changing `LICENSE`. Hand-written source files start with `SPDX-FileCopyrightText` and `SPDX-License-Identifier: CC-BY-NC-4.0` comments. Don't copy third-party files into the repository unless their license allows it under these terms, and name them in README §9.
 
 ## 2. Hard constraints (never violate)
 
