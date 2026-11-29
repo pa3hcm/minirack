@@ -42,9 +42,9 @@ If anything is different, regenerate (see §7). The rail-to-flange distance matt
 
 - **Box:** two side panels, a top and a bottom panel. The side panels have tabs that go through mortises in the top and bottom panels, which overhang 8 mm on each side. 16 M3 bolts with captive nuts in T-slots clamp everything together. There is no glue, so the rack comes apart flat.
 - **Front rails:** the L-shaped rails sit with the side flange against the inside of each side panel and the front face recessed 8 mm. Each rail is held by M4 bolts at the middle of U1, U3, U6 and U8 on an 8U rack. Other heights get their own set, listed in `dimensions.md`. The bolts go through the slots that are already in the rail flange, so the rails need no drilling.
-- **Rear panel (removable):** it sits between the side panels and is screwed to 4 printed clips. At the bottom is a 150 × 55 mm cable notch that is **open to the bottom edge**, so the panel can come off while cables stay plugged in (see §6, step 5). It also has a grip hole at the top and vent slots. You can leave it off, but it makes the box much stiffer.
+- **Rear panel (removable):** it sits between the side panels and is screwed to 4 printed clips. At the bottom is a 150 × 55 mm cable notch that is **open to the bottom edge**, so the panel can come off while cables stay plugged in (see §6, step 5). It also has a grip hole at the top and a field of hex vents. You can leave it off, but it makes the box much stiffer.
 - **Rear support grid:** each side panel has a grid of M4 holes, 6 columns (Y = 95…220 mm) by 8 rows (one per U, at mid-U). Printed **rear support brackets** bolt into it and carry the back of long or heavy devices, or the 1U shelf.
-- **Ventilation:** hex vents in the top and bottom, slots in the rear panel, and the feet lift the rack 7 mm so air can enter from below.
+- **Ventilation:** the same 10 mm hex vents in the top, bottom and rear panels, and the feet lift the rack 7 mm so air can enter from below.
 - **Carry handles** are cut into both side panels.
 
 ![Section through the left side](docs/img/render_section_left.png)
@@ -177,7 +177,7 @@ The two side panels are mirror images. Each SVG is drawn as seen **from the outs
 5. **Rear panel.** Screw it to the four clips with M3 × 16 and washers. Route every cable that leaves the back through the bottom notch.
    - *To remove it with the cables still connected:* undo the 4 screws, pull the panel straight back about 1 cm, then lift it by the grip hole. The cables slide out through the open bottom of the notch.
    - *To refit it:* lower the panel over the cables, push it in against the clips, and fit the screws.
-   - Don't route cables through the top grip hole or the vent slots, or they will stop the panel coming off. A strip of brush or foam across the notch keeps the dust out.
+   - Don't route cables through the top grip hole or the hex vents, or they will stop the panel coming off. A strip of brush or foam across the notch keeps the dust out.
 6. **Equipment.** Clip M6 cage nuts into the rail holes and mount devices from the front. For anything longer than ~150 mm or heavier than ~2 kg, bolt a pair of rear support brackets at that U's row, close to the device's back end. The ledge top lines up with the bottom of the U.
 
 Fit check: equipment bodies up to **220.5 mm** wide pass between the rails. Most 10" gear (switches, patch panels, Pi and mini-PC mounts) is about 200–220 mm wide behind its ears, so check your widest device.

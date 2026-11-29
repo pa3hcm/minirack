@@ -45,7 +45,7 @@ Height budget: `rail_len + height_clear + 2·thickness + foot_h ≤ max_height`.
 **Everything must work for every allowed `units` value (4, 6, 8, 10, 12).** Nothing may be hard-coded to 8U:
 - Positions along the height come from `units`, `H_SIDE`/`H_IN` or the U grid.
 - Features that need a minimum height adapt or drop out:
-  - rear vent rows are counted to fit between the notch and the grip
+  - the rear hex vent field fills whatever band is left between the notch and the grip
   - fit-outs that don't fit are skipped
 - Test changes at 4U, 8U and 12U, and check that an odd value is rejected.
 
@@ -87,7 +87,7 @@ Height budget: `rail_len + height_clear + 2·thickness + foot_h ≤ max_height`.
   - The top opening is a closed grip hole (110 × 26 mm) for lifting the panel, not a cable hole. Don't add closed cable holes.
   - The panel is held by printed clips (`Cfg.clips`): bottom (upright) + top (flipped), plus a middle pair from 10U. It has no tabs into other panels.
   - The clip is **chiral**: its deep rear-nut pocket opens on the front face only. Both versions are exported, `rear_panel_clip.stl` and `rear_panel_clip_mirrored.stl`, `len(Cfg.clips)` of each. Normal goes bottom-left, top-right and middle-left; mirrored goes bottom-right, top-left and middle-right. The 3D model places them the same way (`assemble()`). Any new asymmetric printed part that is used on both sides needs a mirrored export too.
-  - Rear vent rows (58 mm slots) fill the band between the notch + 10 mm and the grip − 10 mm. Their number is computed; one shorter row is used if the band is under 58 mm.
+  - Rear vents: the same honeycomb as the top and bottom panels (10 mm hexes, 3.5 mm web), filling the band between the notch + 10 mm and the grip − 10 mm, 180 mm wide (centred). It is skipped if the band is under 12 mm.
 - **Side panels:** a carry-handle slot (100 × 26 mm, rounded) near the top, the rail-bolt holes, the rear-support grid and 2 M3 holes for the rear-panel clips.
 - **Top and bottom panels:** honeycomb vents of 10 mm hexes. The bottom panel also has 4 M3 holes for the feet.
 - **Rear support:** the side-panel hole grid has 6 columns (Y = 95…220, step 25) and one row per U at mid-U.
@@ -97,7 +97,7 @@ Height budget: `rail_len + height_clear + 2·thickness + foot_h ≤ max_height`.
   - The ledge top lines up with the U boundary.
   - Reach 30 mm, ledge 3 mm, which sits in the top 3 mm of the U below. Document this whenever it changes.
   - Nothing may hang below the ledge, because that is the space of the device in the U below.
-- **Ventilation:** keep vents in the top, the bottom and the rear. Feet keep the bottom raised (`foot_h`).
+- **Ventilation:** keep vents in the top, the bottom and the rear, all as the same 10 mm hex honeycomb (`honeycomb()`). Don't introduce other vent shapes on the case (owner's decision). Feet keep the bottom raised (`foot_h`).
 
 ## 5. Fastener and clearance rules
 

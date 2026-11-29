@@ -319,19 +319,11 @@ def rear_panel(c: Cfg):
     # grip hole at the top, used to lift the panel out
     grip_z, grip_h = h - 26, 26
     cuts.append(rrect(w / 2, grip_z, 110, grip_h, 10))
-    # vent slots: as many 58 mm rows as fit between the notch and the grip
+    # vents: the same 10 mm hex honeycomb as the top and bottom panels, filling the
+    # band between the notch and the grip (same width the old slot rows used)
     lo, hi = nh + 10, grip_z - grip_h / 2 - 10
-    band, L, gap = hi - lo, 58.0, 12.0
-    rows = int((band + gap) // (L + gap))
-    if rows == 0 and band >= 24:
-        rows, L = 1, band
-    used = rows * L + (rows - 1) * gap
-    for r in range(rows):
-        z_c = lo + (band - used) / 2 + L / 2 + r * (L + gap)
-        n, pitch = 15, 12.0
-        x0 = w / 2 - (n - 1) * pitch / 2
-        for i in range(n):
-            cuts.append(stadium(x0 + i * pitch, z_c, L, 6, angle=90))
+    if hi - lo >= 12:
+        cuts.append(honeycomb(w / 2 - 90, lo, w / 2 + 90, hi, flats=10, web=3.5))
     return s - union(cuts), (ox, oz)
 
 
